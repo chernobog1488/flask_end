@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <img
+        src="{{ book.cover if book.cover.startswith('http') else url_for('static', filename=book.cover) }}"
+        alt="Обложка {{ book.title }}"
+    >
+
+    <div class="book-info">
+        <h2>{{ book.title }}</h2>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Год:</strong> {{ book.year }}</p>
+        <p><strong>Цена:</strong> {{ "%.2f"|format(book.price) }} ₽</p>
+        <p><strong>Рейтинг:</strong> {{ book.rating }}</p>
+
+        {% if book.genres %}
+            <p>
+                <strong>Жанры:</strong>
+                {% for genre in book.genres %}
+                    {{ genre.name }}{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
+
+        <p class="book-description">{{ book.description }}</p>
+
+        {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('add_to_cart', book_id=book.id) }}" class="inline-form cart-add-form">
+            <label for="quantity">Количество</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1">
+            <button type="submit">Добавить в корзину</button>
+        </form>
+        {% else %}
+        <p><a href="{{ url_for('login') }}">Войдите</a>, чтобы купить эту книгу.</p>
+        {% endif %}
+    </div>
+</div>
+
+<hr>
+
+<h3>Отзывы</h3>
+
+{% if current_user.is_authenticated %}
+<form method="post" class="form review-form">
+    <label for="rating">Оценка</label>
+    <select name="rating" id="rating" required>
+        <option value="">Выберите оценку</option>
+        <option value="5">5</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1</option>
+    </select>
+
+    <label for="text">Отзыв</label>
+    <textarea name="text" id="text" placeholder="Напишите отзыв..." required></textarea>
+
+    <button type="submit">Отправить отзыв</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('login') }}">Войдите</a>, чтобы оставить отзыв.</p>
+{% endif %}
+
+<hr>
+
+{% if book.reviews %}
+    {% for review in book.reviews %}
+        <div class="review-box">
+            <p><strong>{{ review.user.name }}</strong></p>
+            <p>Оценка: {{ review.rating }}/5</p>
+            <p>{{ review.text }}</p>
+            <small>{{ review.created_at.strftime('%d.%m.%Y %H:%M') }}</small>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Пока отзывов нет.</p>
+{% endif %}
+{% endblock %}

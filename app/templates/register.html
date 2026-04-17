@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<h2>Регистрация</h2>
+<p class="muted-text">Создайте аккаунт, чтобы покупать книги и хранить свои заказы.</p>
+
+<form method="post" class="form">
+    <input name="name" placeholder="Имя" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Пароль" required>
+    <input name="confirm_password" type="password" placeholder="Подтвердите пароль" required>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}

@@ -1,0 +1,284 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.site-header {
+    background: #222;
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-block h1 {
+    margin: 0 0 6px;
+}
+
+.brand-block p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.nav-links {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a,
+.hello-text,
+.link-button {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.link-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+}
+
+.flash-messages {
+    margin-bottom: 24px;
+}
+
+.flash {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+}
+
+.flash-success { background: #eafaf1; }
+.flash-danger { background: #fdecea; }
+.flash-warning { background: #fff8e1; }
+.flash-info { background: #eaf4ff; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card,
+.order-card,
+.success-box,
+.order-summary,
+.checkout-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card {
+    padding: 16px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.book-detail {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    align-items: start;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+}
+
+.book-detail img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.book-description {
+    line-height: 1.6;
+}
+
+.form,
+.inline-form,
+.cart-row-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.inline-form {
+    max-width: 220px;
+}
+
+.review-form,
+.checkout-form {
+    max-width: 520px;
+}
+
+input,
+textarea,
+select,
+button,
+.button {
+    display: inline-block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #cfcfcf;
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button,
+.button {
+    border: none;
+    background: #222;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover,
+.button:hover {
+    background: #444;
+}
+
+.secondary-button {
+    background: #e9ecef;
+    color: #222;
+}
+
+.secondary-button:hover {
+    background: #dfe3e7;
+}
+
+.danger-button {
+    background: #b42318;
+}
+
+.danger-button:hover {
+    background: #8f1b12;
+}
+
+.review-box,
+.order-card {
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 14px;
+    border-bottom: 1px solid #ececec;
+    vertical-align: top;
+    text-align: left;
+}
+
+.checkout-box {
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+}
+
+.order-summary {
+    padding: 20px;
+    align-self: start;
+}
+
+.order-summary ul,
+.success-box ul,
+.order-card ul {
+    padding-left: 20px;
+}
+
+.success-box {
+    padding: 24px;
+}
+
+.success-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.pagination {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.pagination a {
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.muted-text {
+    color: #666;
+}
+
+@media (max-width: 900px) {
+    .book-detail,
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}

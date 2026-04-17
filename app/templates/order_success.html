@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ оформлен{% endblock %}
+
+{% block content %}
+<div class="success-box">
+    <h2>Заказ успешно оформлен</h2>
+    <p>Номер заказа: <strong>{{ order.id }}</strong></p>
+    <p>Дата: {{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+    <p>Получатель: {{ order.customer_name }}</p>
+    <p>Email: {{ order.customer_email }}</p>
+    <p>Адрес: {{ order.address }}</p>
+    <p>Сумма заказа: <strong>{{ "%.2f"|format(order.total_amount) }} ₽</strong></p>
+
+    <h3>Состав заказа</h3>
+    <ul>
+        {% for item in order.items %}
+        <li>{{ item.book.title }} — {{ item.quantity }} × {{ "%.2f"|format(item.price) }} ₽</li>
+        {% endfor %}
+    </ul>
+
+    <div class="success-actions">
+        <a class="button" href="{{ url_for('orders') }}">Мои заказы</a>
+        <a class="button secondary-button" href="{{ url_for('index') }}">Вернуться в каталог</a>
+    </div>
+</div>
+{% endblock %}

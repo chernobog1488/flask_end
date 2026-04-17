@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h2>Корзина</h2>
+
+{% if cart_items %}
+<div class="table-wrapper">
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Книга</th>
+                <th>Цена</th>
+                <th>Количество</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.book.title }}</td>
+                <td>{{ "%.2f"|format(item.book.price) }} ₽</td>
+                <td>
+                    <form method="post" action="{{ url_for('update_cart_item', item_id=item.id) }}" class="cart-row-form">
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                        <button type="submit">Обновить</button>
+                    </form>
+                </td>
+                <td>{{ "%.2f"|format(item.subtotal) }} ₽</td>
+                <td>
+                    <form method="post" action="{{ url_for('remove_cart_item', item_id=item.id) }}">
+                        <button type="submit" class="danger-button">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="checkout-box">
+    <p><strong>Итого:</strong> {{ "%.2f"|format(cart_total) }} ₽</p>
+    <a class="button" href="{{ url_for('checkout') }}">Оформить заказ</a>
+</div>
+{% else %}
+<p>Корзина пока пуста.</p>
+<a class="button" href="{{ url_for('index') }}">Вернуться в каталог</a>
+{% endif %}
+{% endblock %}
